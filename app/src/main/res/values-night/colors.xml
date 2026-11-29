@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema escuro: giz sobre quadro-negro. Mesmos nomes de values/colors.xml. -->
+    <color name="klin_primary">#FFEDEAE3</color>
+    <color name="klin_on_primary">#FF1B1B1F</color>
+    <color name="klin_primary_container">#FF26262A</color>
+    <color name="klin_on_primary_container">#FFEDEAE3</color>
+    <color name="klin_secondary">#FFD9BC8C</color>
+    <color name="klin_on_secondary">#FF3A2A10</color>
+    <color name="klin_secondary_container">#FF4A3818</color>
+    <color name="klin_on_secondary_container">#FFF3E6CF</color>
+    <color name="klin_tertiary">#FFD9BC8C</color>
+    <color name="klin_background">#FF111113</color>
+    <color name="klin_on_background">#FFEDEAE3</color>
+    <color name="klin_surface">#FF111113</color>
+    <color name="klin_on_surface">#FFEDEAE3</color>
+    <color name="klin_surface_variant">#FF26262A</color>
+    <color name="klin_on_surface_variant">#FFC7C5BE</color>
+    <color name="klin_surface_container_lowest">#FF0C0C0E</color>
+    <color name="klin_surface_container_low">#FF1C1C1F</color>
+    <color name="klin_surface_container">#FF1C1C1F</color>
+    <color name="klin_surface_container_high">#FF26262A</color>
+    <color name="klin_surface_container_highest">#FF303035</color>
+    <color name="klin_outline">#FF908E88</color>
+    <color name="klin_outline_variant">#FF3F3F44</color>
+
+    <color name="verdict_safe_strong">#FF7FD69A</color>
+    <color name="verdict_safe_container">#FF173A22</color>
+    <color name="verdict_safe_on_container">#FFCFF3D8</color>
+    <color name="verdict_warn_strong">#FFFFC266</color>
+    <color name="verdict_warn_container">#FF3F2C0D</color>
+    <color name="verdict_warn_on_container">#FFFFE4B8</color>
+    <color name="verdict_danger_strong">#FFFF8A80</color>
+    <color name="verdict_danger_container">#FF4A1A17</color>
+    <color name="verdict_danger_on_container">#FFFFDAD5</color>
+</resources>

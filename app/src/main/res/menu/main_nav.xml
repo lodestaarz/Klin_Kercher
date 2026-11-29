@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As três abas do app. A mesma lista serve à barra inferior (celular) e à lateral (tablet). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_links"
+        android:icon="@drawable/ic_link"
+        android:title="@string/tab_links" />
+    <item
+        android:id="@+id/nav_files"
+        android:icon="@drawable/ic_file"
+        android:title="@string/tab_files" />
+    <item
+        android:id="@+id/nav_base"
+        android:icon="@drawable/ic_database"
+        android:title="@string/tab_base" />
+</menu>

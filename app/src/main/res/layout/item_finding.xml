@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um sinal encontrado na análise: bolinha colorida, gravidade, título e explicação. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <!-- A cor da bolinha é definida em VerdictViews.showFindings -->
+    <View
+        android:id="@+id/finding_dot"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_marginTop="6dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/finding_severity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceLabelSmall"
+            tools:text="PERIGOSO" />
+
+        <TextView
+            android:id="@+id/finding_title"
+            style="@style/Widget.Klin.Text.Subtitle"
+            tools:text="Truque do @ no endereço" />
+
+        <TextView
+            android:id="@+id/finding_detail"
+            style="@style/Widget.Klin.Text.Body"
+            tools:text="O link parece ser de um site, mas tudo antes do @ é ignorado." />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Par "rótulo em cima, valor embaixo". Os textos são definidos em FilesFragment. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/info_label"
+        style="@style/Widget.Klin.Text.Label"
+        tools:text="Tamanho" />
+
+    <TextView
+        android:id="@+id/info_value"
+        style="@style/Widget.Klin.Text.Value"
+        tools:text="1,2 MB" />
+</LinearLayout>

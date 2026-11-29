@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aba "Arquivos". A lógica fica em ui/screens/FilesFragment.java. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout style="@style/Widget.Klin.Screen">
+
+        <!-- Botão para escolher o arquivo -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.ScreenTitle"
+                    android:text="@string/files_title" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.Body"
+                    android:text="@string/files_description" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/pick_button"
+                    style="@style/Widget.Klin.Button"
+                    android:text="@string/files_pick"
+                    app:icon="@drawable/ic_folder_open" />
+
+                <TextView
+                    android:id="@+id/known_hashes"
+                    style="@style/Widget.Klin.Text.Small"
+                    android:visibility="gone"
+                    tools:text="Base local: 3 hashes conhecidos."
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Leitura em andamento -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/progress_card"
+            style="@style/Widget.Klin.Card"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    android:id="@+id/progress_title"
+                    style="@style/Widget.Klin.Text.SectionTitle"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    tools:text="Lendo boleto.pdf…" />
+
+                <!-- Com o tamanho conhecido, a barra mostra o quanto já foi lido… -->
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_determinate"
+                    style="@style/Widget.Klin.Progress"
+                    android:max="1000" />
+
+                <!-- …senão, só indica que está trabalhando. -->
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress_indeterminate"
+                    style="@style/Widget.Klin.Progress"
+                    android:indeterminate="true" />
+
+                <TextView
+                    android:id="@+id/progress_text"
+                    style="@style/Widget.Klin.Text.Small"
+                    tools:text="1,0 MB de 4,2 MB" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cancel_button"
+                    style="@style/Widget.Klin.Button.Text"
+                    android:text="@string/action_cancel" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Erro de leitura ou análise cancelada -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/error_card"
+            style="@style/Widget.Klin.Card"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_info" />
+
+                    <TextView
+                        android:id="@+id/error_text"
+                        style="@style/Widget.Klin.HintText"
+                        tools:text="@string/files_cancelled" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Resultado -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/result_card"
+            style="@style/Widget.Klin.Card"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <include layout="@layout/view_verdict_banner" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/space_8"
+                    android:orientation="vertical"
+                    android:showDividers="middle">
+
+                    <include
+                        android:id="@+id/info_name"
+                        layout="@layout/view_info_row" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <include
+                            android:id="@+id/info_size"
+                            layout="@layout/view_info_row"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+
+                        <include
+                            android:id="@+id/info_type"
+                            layout="@layout/view_info_row"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <include
+                        android:id="@+id/info_inner"
+                        layout="@layout/view_info_row" />
+                </LinearLayout>
+
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.Klin.Divider" />
+
+                <!-- Sinais encontrados (um item_finding para cada) -->
+                <LinearLayout
+                    android:id="@+id/findings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/space_12"
+                    android:orientation="vertical"
+                    android:showDividers="middle" />
+
+                <TextView
+                    android:id="@+id/no_signals"
+                    style="@style/Widget.Klin.Text.Body"
+                    android:text="@string/file_no_signals" />
+
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.Klin.Divider" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.SectionTitle"
+                    android:text="@string/file_hashes_title" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.Small"
+                    android:text="@string/file_hashes_description" />
+
+                <include
+                    android:id="@+id/hash_sha256"
+                    layout="@layout/view_hash_row" />
+
+                <include
+                    android:id="@+id/hash_sha1"
+                    layout="@layout/view_hash_row" />
+
+                <include
+                    android:id="@+id/hash_md5"
+                    layout="@layout/view_hash_row" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clear_button"
+                    style="@style/Widget.Klin.Button.Text"
+                    android:text="@string/files_clear" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Dicas, mostradas enquanto não há resultado -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/tips_card"
+            style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.SectionTitle"
+                    android:text="@string/files_tips_title" />
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_file" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/files_tip_share" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_verdict_warning" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/files_tip_names" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_info" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/files_tip_hash" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FFFFFFFF</color>
+
+    <!--
+        Paleta inspirada no logo: tinta preta sobre papel, com um toque cáqui de sobretudo de detetive.
+        As cores para o tema escuro ficam em values-night/colors.xml, com os mesmos nomes.
+    -->
+    <color name="klin_primary">#FF1B1B1F</color>
+    <color name="klin_on_primary">#FFFFFFFF</color>
+    <color name="klin_primary_container">#FFEDEAE3</color>
+    <color name="klin_on_primary_container">#FF1B1B1F</color>
+    <color name="klin_secondary">#FF8A6A3A</color>
+    <color name="klin_on_secondary">#FFFFFFFF</color>
+    <color name="klin_secondary_container">#FFF3E6CF</color>
+    <color name="klin_on_secondary_container">#FF3A2A10</color>
+    <color name="klin_tertiary">#FF8A6A3A</color>
+    <color name="klin_background">#FFF7F5F0</color>
+    <color name="klin_on_background">#FF1B1B1F</color>
+    <color name="klin_surface">#FFF7F5F0</color>
+    <color name="klin_on_surface">#FF1B1B1F</color>
+    <color name="klin_surface_variant">#FFEDEAE3</color>
+    <color name="klin_on_surface_variant">#FF45464F</color>
+    <color name="klin_surface_container_lowest">#FFFFFFFF</color>
+    <color name="klin_surface_container_low">#FFFFFFFF</color>
+    <color name="klin_surface_container">#FFF1EEE7</color>
+    <color name="klin_surface_container_high">#FFEDEAE3</color>
+    <color name="klin_surface_container_highest">#FFE5E1D8</color>
+    <color name="klin_outline">#FF8A8780</color>
+    <color name="klin_outline_variant">#FFD6D2C8</color>
+
+    <!-- Vereditos: cor forte (texto e ícone), fundo suave e texto sobre o fundo. -->
+    <color name="verdict_safe_strong">#FF1E6B34</color>
+    <color name="verdict_safe_container">#FFDCF1E0</color>
+    <color name="verdict_safe_on_container">#FF0B3A19</color>
+    <color name="verdict_warn_strong">#FF8F5300</color>
+    <color name="verdict_warn_container">#FFFFEBC9</color>
+    <color name="verdict_warn_on_container">#FF4A2A00</color>
+    <color name="verdict_danger_strong">#FFB3261E</color>
+    <color name="verdict_danger_container">#FFFCE0DD</color>
+    <color name="verdict_danger_on_container">#FF5C0E0A</color>
+</resources>

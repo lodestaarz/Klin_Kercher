@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Backup e transferência entre aparelhos a partir do Android 12.
+    Sem regras aqui, vale o padrão do sistema: a base local (com as listas que o usuário importou)
+    entra no backup e na transferência. O app não guarda histórico do que foi verificado.
+    Para escolher o que entra: https://developer.android.com/about/versions/12/backup-restore#xml-changes
+-->
+<data-extraction-rules>
+    <cloud-backup />
+</data-extraction-rules>

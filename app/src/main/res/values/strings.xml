@@ -1,0 +1,119 @@
+<resources>
+    <string name="app_name">Klin Kercher</string>
+    <!-- Nome que aparece na lista "Compartilhar" de outros aplicativos -->
+    <string name="share_label">Verificar com Klin Kercher</string>
+    <!-- Item do menu que aparece ao selecionar um texto -->
+    <string name="process_text_label">Verificar link</string>
+    <!-- Opção "Abrir com" para arquivos -->
+    <string name="open_file_label">Verificar arquivo</string>
+
+    <!-- ===================== Geral ===================== -->
+    <string name="app_tagline" formatted="false">Detetive de links e arquivos · 100% offline</string>
+    <string name="tab_links">Links</string>
+    <string name="tab_files">Arquivos</string>
+    <string name="tab_base">Base local</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_ok">OK</string>
+    <string name="action_remove">Remover</string>
+    <string name="action_copy">Copiar %1$s</string>
+    <string name="copied">%1$s copiado</string>
+    <string name="error_unexpected">Erro inesperado: %1$s</string>
+
+    <!-- ===================== Tela Links ===================== -->
+    <string name="links_title">Verificar link</string>
+    <string name="links_description">Cole o link ou a mensagem inteira que você recebeu. A análise é feita no aparelho, sem internet.</string>
+    <string name="links_input_label">Link ou mensagem</string>
+    <string name="links_input_placeholder">ex.: https://exemplo.com.br/promocao</string>
+    <string name="links_clear">Limpar</string>
+    <string name="links_paste">Colar e analisar</string>
+    <string name="links_analyze">Analisar</string>
+    <string name="links_nothing_found">Não encontrei nenhum endereço de site nesse texto. Confira se copiou o link inteiro.</string>
+    <string name="links_found_count">%1$d links encontrados na mensagem</string>
+    <string name="links_howto_title">Como usar</string>
+    <string name="links_howto_share">No WhatsApp, SMS ou e-mail: segure a mensagem, toque em Compartilhar e escolha \"Verificar com Klin Kercher\".</string>
+    <string name="links_howto_select">Ou selecione o link em qualquer app e toque em \"Verificar link\" no menu.</string>
+    <string name="links_howto_test">Quer testar? Analise https://login.golpe-exemplo.test — um endereço fictício que está na base local.</string>
+
+    <!-- Cartão com o resultado de um link -->
+    <string name="result_site_analyzed">Site analisado</string>
+    <string name="result_site_destination">Site de destino</string>
+    <string name="result_official">Domínio oficial de %1$s</string>
+    <string name="result_no_signals">Nenhum sinal suspeito no endereço.</string>
+    <string name="result_redirect_title">Para onde este link leva</string>
+    <string name="result_redirect_note">O veredito acima considera o site de destino.</string>
+
+    <!-- ===================== Tela Arquivos ===================== -->
+    <string name="files_title">Verificar arquivo</string>
+    <string name="files_description">O app calcula a impressão digital (hash) do arquivo e compara com a base local de ameaças. Também confere se o arquivo é um programa disfarçado, tem macros ou código escondido.</string>
+    <string name="files_pick">Escolher arquivo</string>
+    <string name="files_pick_other">Escolher outro arquivo</string>
+    <string name="files_known_one">Base local: %1$s hash conhecido.</string>
+    <string name="files_known_many">Base local: %1$s hashes conhecidos.</string>
+    <string name="files_opening">Abrindo arquivo…</string>
+    <string name="files_reading">Lendo %1$s…</string>
+    <string name="files_progress">%1$s de %2$s</string>
+    <string name="files_cancelled">Análise cancelada.</string>
+    <string name="files_error_permission">O Android não deu permissão para ler este arquivo. Tente escolher de novo pelo botão.</string>
+    <string name="files_error_read">Não foi possível ler o arquivo: %1$s</string>
+    <string name="files_error_read_generic">erro de leitura</string>
+    <string name="files_error_no_access">sem acesso ao arquivo</string>
+    <string name="files_tips_title">Dicas</string>
+    <string name="files_tip_share">Recebeu um anexo? Toque em Compartilhar no WhatsApp ou no e-mail e escolha \"Verificar com Klin Kercher\".</string>
+    <string name="files_tip_names">Desconfie de \"boleto.pdf.apk\", \"comprovante.zip\" com senha e documentos que pedem para habilitar macros.</string>
+    <string name="files_tip_hash">A verificação por hash só reconhece arquivos que já estão na base. Um resultado verde não garante que o arquivo é seguro.</string>
+
+    <!-- Cartão com o resultado de um arquivo -->
+    <string name="file_label_name">Arquivo</string>
+    <string name="file_label_size">Tamanho</string>
+    <string name="file_label_type">Tipo real</string>
+    <string name="file_label_inner">Itens internos</string>
+    <string name="file_no_signals">Nenhum sinal suspeito e o hash não está na base local.</string>
+    <string name="file_hashes_title">Impressões digitais (hash)</string>
+    <string name="file_hashes_description">Você pode pesquisar estes códigos em sites como o VirusTotal, pelo navegador, para ver se outros antivírus já conhecem o arquivo.</string>
+    <string name="hash_sha256" translatable="false">SHA-256</string>
+    <string name="hash_sha1" translatable="false">SHA-1</string>
+    <string name="hash_md5" translatable="false">MD5</string>
+    <string name="files_clear">Limpar resultado</string>
+
+    <!-- ===================== Tela Base local ===================== -->
+    <string name="base_title">Base local</string>
+    <string name="base_description">Listas de ameaças guardadas neste aparelho. Os links e arquivos são comparados com elas sem enviar nada para a internet.</string>
+    <string name="base_loading">Carregando a base…</string>
+    <string name="base_stat_hashes">Hashes</string>
+    <string name="base_stat_domains">Domínios</string>
+    <string name="base_stat_urls">Endereços</string>
+    <string name="base_summary_bundled">Embutidos no app: %1$s</string>
+    <string name="base_summary_bundled_dated">Embutidos no app: %1$s (%2$s)</string>
+    <string name="base_summary_imported">Importados por você: %1$s</string>
+    <string name="base_import_title">Importar listas</string>
+    <string name="base_import_description">Use arquivos de texto (.txt ou .csv) baixados no computador ou no celular.</string>
+    <string name="base_import_hashes">Importar lista de hashes</string>
+    <string name="base_import_domains">Importar lista de domínios ou links</string>
+    <string name="base_formats_title">Formatos aceitos</string>
+    <string name="base_format_hashes">Hashes: um SHA-256, SHA-1 ou MD5 por linha, ou CSV (como a exportação do MalwareBazaar).</string>
+    <string name="base_format_domains">Domínios: um por linha, arquivo hosts (0.0.0.0 site.com), regras AdBlock (||site.com^), links completos (URLhaus, OpenPhish) ou CSV.</string>
+    <string name="base_format_shared">Links em sites de arquivos compartilhados (Google Drive, GitHub…) bloqueiam só aquele endereço, não o site inteiro.</string>
+    <string name="base_maintenance_title">Manutenção</string>
+    <string name="base_remove_imported">Remover itens importados</string>
+    <string name="base_reload_bundled">Recarregar base embutida</string>
+    <string name="base_privacy">Privacidade: o Klin Kercher não tem permissão de acesso à internet. Nada do que você verifica sai do aparelho.</string>
+    <string name="base_confirm_title">Remover itens importados?</string>
+    <string name="base_confirm_message">As listas que você importou serão apagadas. A base que vem com o app continua.</string>
+
+    <!-- Avisos da base (montados no MainViewModel) -->
+    <string name="base_load_failed">Não foi possível carregar a base embutida: %1$s</string>
+    <string name="base_imported_removed">Itens importados removidos. A base embutida foi mantida.</string>
+    <string name="base_reloaded">Base embutida recarregada.</string>
+    <string name="base_reload_failed">Falha ao recarregar: %1$s</string>
+    <string name="import_cannot_open">Não foi possível abrir %1$s.</string>
+    <string name="import_empty_hashes">Nenhum item válido encontrado em %1$s. A lista deve ter hashes SHA-256, SHA-1 ou MD5.</string>
+    <string name="import_empty_domains">Nenhum item válido encontrado em %1$s. A lista deve ter domínios ou endereços.</string>
+    <!-- Origem gravada na base junto com cada item importado -->
+    <string name="import_source">importado: %1$s</string>
+    <!-- As três frases abaixo são juntadas numa só: "lista.txt: 10 itens novos adicionados, 2 já estavam na base, 1 linhas ignoradas." -->
+    <string name="import_added_one">%1$s: %2$d item novo adicionado</string>
+    <string name="import_added_many">%1$s: %2$d itens novos adicionados</string>
+    <string name="import_repeated">, %1$d já estavam na base</string>
+    <string name="import_skipped">, %1$d linhas ignoradas</string>
+    <string name="import_failed">Falha ao importar: %1$s</string>
+</resources>

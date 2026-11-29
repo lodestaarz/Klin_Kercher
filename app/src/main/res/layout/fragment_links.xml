@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aba "Links". A lógica fica em ui/screens/LinksFragment.java. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout style="@style/Widget.Klin.Screen">
+
+        <!-- Campo para colar o link e botões -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.ScreenTitle"
+                    android:text="@string/links_title" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.Body"
+                    android:text="@string/links_description" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_layout"
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/links_input_label"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:endIconContentDescription="@string/links_clear"
+                    app:endIconDrawable="@drawable/ic_close"
+                    app:endIconMode="custom"
+                    app:placeholderText="@string/links_input_placeholder">
+
+                    <!--
+                        Várias linhas na tela, mas com a tecla "Ir" no teclado:
+                        o ajuste do teclado é feito em LinksFragment (setRawInputType).
+                    -->
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top|start"
+                        android:imeOptions="actionGo"
+                        android:inputType="textMultiLine|textUri"
+                        android:maxLines="6"
+                        android:minLines="2" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:divider="@drawable/space_12"
+                    android:orientation="horizontal"
+                    android:showDividers="middle">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/paste_button"
+                        style="@style/Widget.Klin.Button.Outlined"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/links_paste"
+                        app:icon="@drawable/ic_paste" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/analyze_button"
+                        style="@style/Widget.Klin.Button"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/links_analyze"
+                        app:icon="@drawable/ic_search" />
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress"
+                    style="@style/Widget.Klin.Progress"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Aviso: o texto não tinha nenhum link -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/nothing_found_card"
+            style="@style/Widget.Klin.Card"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_info" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/links_nothing_found" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/results_count"
+            style="@style/Widget.Klin.Text.SectionTitle"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:visibility="gone"
+            tools:text="2 links encontrados na mensagem"
+            tools:visibility="visible" />
+
+        <!-- Um cartão item_url_result para cada link analisado -->
+        <LinearLayout
+            android:id="@+id/results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_16"
+            android:orientation="vertical"
+            android:showDividers="middle"
+            android:visibility="gone" />
+
+        <!-- Instruções, mostradas enquanto não há resultado -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/howto_card"
+            style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.SectionTitle"
+                    android:text="@string/links_howto_title" />
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_link" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/links_howto_share" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_search" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/links_howto_select" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_info" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/links_howto_test" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

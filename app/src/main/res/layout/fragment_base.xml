@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aba "Base local". A lógica fica em ui/screens/BaseFragment.java. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout style="@style/Widget.Klin.Screen">
+
+        <!-- Contagem dos itens da base -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.ScreenTitle"
+                    android:text="@string/base_title" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.Body"
+                    android:text="@string/base_description" />
+
+                <TextView
+                    android:id="@+id/loading_text"
+                    style="@style/Widget.Klin.Text.Value"
+                    android:text="@string/base_loading" />
+
+                <LinearLayout
+                    android:id="@+id/stats_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:divider="@drawable/space_8"
+                    android:orientation="horizontal"
+                    android:showDividers="middle"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <include
+                        android:id="@+id/stat_hashes"
+                        layout="@layout/view_stat_box"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/stat_domains"
+                        layout="@layout/view_stat_box"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+
+                    <include
+                        android:id="@+id/stat_urls"
+                        layout="@layout/view_stat_box"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/stats_summary"
+                    style="@style/Widget.Klin.Text.Small"
+                    android:visibility="gone"
+                    tools:text="Embutidos no app: 5\nImportados por você: 0"
+                    tools:visibility="visible" />
+
+                <!-- Aparece enquanto a base carrega ou uma lista é importada -->
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progress"
+                    style="@style/Widget.Klin.Progress"
+                    android:indeterminate="true" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Aviso (resultado de uma importação, erro…) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/message_card"
+            style="@style/Widget.Klin.Card"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_info" />
+
+                    <TextView
+                        android:id="@+id/message_text"
+                        style="@style/Widget.Klin.HintText"
+                        tools:text="lista.txt: 10 itens novos adicionados." />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/message_ok"
+                    style="@style/Widget.Klin.Button.Text"
+                    android:layout_gravity="end"
+                    android:text="@string/action_ok" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Importação de listas -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.SectionTitle"
+                    android:text="@string/base_import_title" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.Body"
+                    android:text="@string/base_import_description" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/import_hashes_button"
+                    style="@style/Widget.Klin.Button"
+                    android:text="@string/base_import_hashes"
+                    app:icon="@drawable/ic_upload" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/import_domains_button"
+                    style="@style/Widget.Klin.Button"
+                    android:text="@string/base_import_domains"
+                    app:icon="@drawable/ic_upload" />
+
+                <com.google.android.material.divider.MaterialDivider style="@style/Widget.Klin.Divider" />
+
+                <TextView
+                    style="@style/Widget.Klin.Text.Subtitle"
+                    android:text="@string/base_formats_title" />
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_file" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/base_format_hashes" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_link" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/base_format_domains" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_info" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/base_format_shared" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Manutenção -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <TextView
+                    style="@style/Widget.Klin.Text.SectionTitle"
+                    android:text="@string/base_maintenance_title" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/remove_imported_button"
+                    style="@style/Widget.Klin.Button.Outlined"
+                    android:text="@string/base_remove_imported"
+                    app:icon="@drawable/ic_delete" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/reload_button"
+                    style="@style/Widget.Klin.Button.Outlined"
+                    android:text="@string/base_reload_bundled"
+                    app:icon="@drawable/ic_refresh" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Lembrete de privacidade -->
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.Klin.Card">
+
+            <LinearLayout style="@style/Widget.Klin.CardContent">
+
+                <LinearLayout style="@style/Widget.Klin.HintRow">
+
+                    <ImageView
+                        style="@style/Widget.Klin.HintIcon"
+                        android:src="@drawable/ic_verdict_safe" />
+
+                    <TextView
+                        style="@style/Widget.Klin.HintText"
+                        android:text="@string/base_privacy" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

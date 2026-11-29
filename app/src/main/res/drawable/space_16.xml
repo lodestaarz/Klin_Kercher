@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Espaço invisível de 16dp, usado como "divisor" para separar os cartões de uma tela. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="16dp"
+        android:height="16dp" />
+    <solid android:color="@android:color/transparent" />
+</shape>

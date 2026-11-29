@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Cartão com o resultado da análise de um link. É preenchido em LinksFragment.bindResult.
+    Quando o link redireciona, um segundo cartão igual a este (com o site de destino)
+    é colocado dentro de redirect_container.
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Klin.Card">
+
+    <LinearLayout style="@style/Widget.Klin.CardContent">
+
+        <include layout="@layout/view_verdict_banner" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/site_label"
+                style="@style/Widget.Klin.Text.Label"
+                tools:text="@string/result_site_analyzed" />
+
+            <TextView
+                android:id="@+id/site_host"
+                style="@style/Widget.Klin.Text.SectionTitle"
+                android:textStyle="bold"
+                tools:text="golpe.example.com" />
+
+            <TextView
+                android:id="@+id/site_url"
+                style="@style/Widget.Klin.Text.Small"
+                android:ellipsize="end"
+                android:maxLines="3"
+                tools:text="https://golpe.example.com/login" />
+        </LinearLayout>
+
+        <!-- Selo "Domínio oficial de…" -->
+        <LinearLayout
+            android:id="@+id/official_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_verdict_safe"
+                app:tint="@color/klin_on_secondary_container" />
+
+            <TextView
+                android:id="@+id/official_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="@color/klin_on_secondary_container"
+                tools:text="Domínio oficial de Nubank" />
+        </LinearLayout>
+
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/findings_divider"
+            style="@style/Widget.Klin.Divider" />
+
+        <!-- Sinais encontrados (um item_finding para cada) -->
+        <LinearLayout
+            android:id="@+id/findings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/space_12"
+            android:orientation="vertical"
+            android:showDividers="middle" />
+
+        <TextView
+            android:id="@+id/no_signals"
+            style="@style/Widget.Klin.Text.Body"
+            android:text="@string/result_no_signals" />
+
+        <!-- Destino do redirecionamento -->
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/redirect_divider"
+            style="@style/Widget.Klin.Divider" />
+
+        <TextView
+            android:id="@+id/redirect_title"
+            style="@style/Widget.Klin.Text.SectionTitle"
+            android:text="@string/result_redirect_title" />
+
+        <TextView
+            android:id="@+id/redirect_note"
+            style="@style/Widget.Klin.Text.Small"
+            android:text="@string/result_redirect_note" />
+
+        <FrameLayout
+            android:id="@+id/redirect_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

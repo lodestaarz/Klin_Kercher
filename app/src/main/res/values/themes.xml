@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Tema do app (Material 3). As cores dinâmicas do Android 12 não são usadas de propósito:
+        o preto e branco do logo e as cores dos vereditos precisam ser sempre as mesmas.
+        O tema escuro usa este mesmo estilo; só as cores mudam (values-night/colors.xml).
+    -->
+    <style name="Theme.Klin_Kercher" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/klin_primary</item>
+        <item name="colorOnPrimary">@color/klin_on_primary</item>
+        <item name="colorPrimaryContainer">@color/klin_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/klin_on_primary_container</item>
+        <item name="colorSecondary">@color/klin_secondary</item>
+        <item name="colorOnSecondary">@color/klin_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/klin_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/klin_on_secondary_container</item>
+        <item name="colorTertiary">@color/klin_tertiary</item>
+        <item name="android:colorBackground">@color/klin_background</item>
+        <item name="colorOnBackground">@color/klin_on_background</item>
+        <item name="colorSurface">@color/klin_surface</item>
+        <item name="colorOnSurface">@color/klin_on_surface</item>
+        <item name="colorSurfaceVariant">@color/klin_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/klin_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/klin_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/klin_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/klin_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/klin_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/klin_surface_container_highest</item>
+        <item name="colorOutline">@color/klin_outline</item>
+        <item name="colorOutlineVariant">@color/klin_outline_variant</item>
+        <item name="android:windowBackground">@color/klin_background</item>
+
+        <!-- Tipografia: títulos com serifa (ar de "dossiê"), textos sem serifa para leitura fácil. -->
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Klin.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Klin.TitleLarge</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Klin.LabelSmall</item>
+    </style>
+</resources>

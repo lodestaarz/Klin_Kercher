@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Backup automático do Android em aparelhos até o Android 11.
+    Sem regras aqui, vale o padrão do sistema: a base local (com as listas que o usuário importou)
+    entra no backup da conta do próprio usuário. O app não guarda histórico do que foi verificado.
+    Para escolher o que entra: https://developer.android.com/guide/topics/data/autobackup
+-->
+<full-backup-content />
