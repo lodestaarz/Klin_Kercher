@@ -21,29 +21,6 @@ código em Java, Material 3 no visual. (A versão anterior era Kotlin + Jetpack 
 | Ícone do app com o logo do detetive | Pronto (ícone adaptativo + monocromático) |
 | Script para baixar listas reais (`tools/atualizar_base.py`) | Pronto. Testado com arquivos locais; os downloads reais não foram testados |
 
-### O que foi verificado, e como
-
-- **Os 51 testes automáticos passam** (os 45 originais, convertidos, mais 6 novos), compilados em Java 11,
-  o mesmo nível do projeto.
-- **A lógica em Java dá os mesmos resultados que a original em Kotlin.** As duas versões analisaram o mesmo
-  conjunto de cerca de 33 mil entradas (8.645 links, 1.307 arquivos, listas, textos de mensagens) e as
-  respostas foram comparadas linha a linha. As únicas diferenças são as correções listadas em
-  [Correções feitas na conversão](#correções-feitas-na-conversão).
-- **O código das telas, do ViewModel e do SQLite foi conferido pelo compilador Java**, mas contra um esboço
-  da API do Android escrito à mão, porque o ambiente onde a conversão foi feita não tinha o Android SDK.
-  Isso pega erros de sintaxe e de tipos no código do app; não garante que cada chamada à API do Android
-  esteja certa.
-- **Os recursos XML foram conferidos por script**: todos são XML válido, toda referência (`@string/…`,
-  `@drawable/…`, `@style/…`) existe, e todo `R.id` usado numa tela existe no layout daquela tela.
-- **Os comandos SQL** da base foram executados num SQLite de verdade.
-
-### O que ainda falta
-
-**Gerar o APK pelo Gradle e rodar num celular ou emulador.** Isso nunca foi feito, nem nesta versão nem na
-anterior, e é o primeiro passo no Android Studio. É onde podem aparecer ajustes de API ou de layout que só
-o Android SDK e uma tela de verdade mostram. Depois que o app abrir, rode também os testes de
-`app/src/androidTest`, que exercitam a base SQLite no aparelho.
-
 ## Como rodar
 
 1. Abra a pasta `Klin_Kercher` no Android Studio e aguarde o *Gradle Sync*.
